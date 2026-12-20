@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-sl-build="8.35">
+<html lang="en" data-sl-build="8.42">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -61,8 +61,12 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <title>StudyLeague — Home</title>
 
-    <!-- Fonts / Icons (matching YT-DLP) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" rel="stylesheet">
+    <!-- Fonts / Icons (matching YT-DLP). If the stylesheet itself cannot load
+         (blocked CDN, offline first visit), degrade ligature icons to neutral
+         shapes instead of showing raw words like "settings" as text. -->
+    <link id="slFontsLink" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" rel="stylesheet"
+          onload="window.__slFontsLoaded = 1"
+          onerror="window.__slFontsFailed = 1; document.documentElement.classList.add('v2-noiconfont')">
 
     <style>
         :root {
@@ -792,6 +796,7 @@
         .todo-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
         .todo-input-row input {
             flex: 1;
+            min-width: 0; /* let the field shrink below its intrinsic width on narrow screens */
             padding: 10px 14px;
             border-radius: var(--radius-lg);
             border: none;
@@ -913,7 +918,7 @@
             box-shadow: var(--shadow-soft);
             border: 1px solid rgba(148, 163, 184, 0.12);
         }
-        .welcome-message h3 {
+        .welcome-message h2, .welcome-message h3 {
             font-size: 1.35em;
             margin-bottom: 10px;
             color: var(--text-main);
@@ -1843,7 +1848,7 @@
         .settings-content { max-width:680px; width:calc(100% - 40px); max-height:88vh; overflow-y:auto; text-align:left; }
         .settings-body { display:grid; gap:18px; }
         .settings-section { border:1px solid var(--l5c-border); border-radius:var(--radius-lg); padding:16px; }
-        .settings-section h4 { font-size:.95rem; letter-spacing:-.01em; margin-bottom:10px; }
+        .settings-section h2, .settings-section h4 { font-size:.95rem; letter-spacing:-.01em; margin-bottom:10px; }
         .settings-row { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:7px 0; font-size:.92rem; font-weight:550; }
         .settings-row small, .settings-check small { color:var(--text-muted); font-weight:500; }
         .settings-check { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:7px 0; font-size:.92rem; font-weight:550; cursor:pointer; }
@@ -2300,7 +2305,10 @@ body{ display: flex; flex-direction: column; height: 100vh; }
     display: block;
 }
 .content-area > * { margin-bottom: 0 !important; }
-#chapterList{ display: grid; gap: 24px; }
+/* minmax(0,1fr) instead of the implicit `auto` track: grid items (e.g. the
+   to-do board's 320px floor) could otherwise force the track wider than the
+   container and create horizontal scrolling on narrow phones. */
+#chapterList{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 #chapterList > * { margin: 0 !important; }
 
 /* hero only where it belongs */
@@ -2575,10 +2583,10 @@ select.input{ padding-right: 38px !important; }
     margin: 0 !important;
 }
 .settings-section:last-child{ border-bottom: 0 !important; padding-bottom: 8px !important; }
-.settings-section h4:first-child{ margin-top: 0 !important; }
+.settings-section h2:first-child, .settings-section h4:first-child{ margin-top: 0 !important; }
 input[type="checkbox"], input[type="radio"]{ accent-color: var(--v2-accent); width: 18px; height: 18px; cursor: pointer; }
 .reg-subject{ padding: 10px 12px; border-radius: 10px; border: 1px solid var(--v2-line); display: flex; align-items: center; gap: 9px; font-size: .88rem; font-weight: 600; }
-.settings-section h4{
+.settings-section h2, .settings-section h4{
     font-size: .68rem !important; font-weight: 800 !important; letter-spacing: .1em;
     text-transform: uppercase; color: var(--v2-muted) !important; margin-bottom: 14px !important;
 }
@@ -2624,7 +2632,7 @@ input[type="checkbox"], input[type="radio"]{ accent-color: var(--v2-accent); wid
    V2 NATIVE PAGES (built by the redesign layer)
    ========================================================================== */
 .v2-page-head{ display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-.v2-page-head h3{ font-size: 1.02rem; font-weight: 780; letter-spacing: -0.02em; margin: 0; }
+.v2-page-head h2, .v2-page-head h3{ font-size: 1.02rem; font-weight: 780; letter-spacing: -0.02em; margin: 0; }
 .v2-page-head p{ margin: 6px 0 0; font-size: .87rem; color: var(--v2-muted); font-weight: 500; }
 .v2-count{ font-size: .8rem; font-weight: 700; color: var(--v2-muted); }
 .v2-back-btn{
@@ -2747,13 +2755,16 @@ body.v2-nav-open .v2-scrim{ opacity: 1; pointer-events: auto; }
     .main-header{ padding: 24px 20px 2px !important; }
     .main-header h1{ font-size: 1.68rem !important; }
     .content-area{ padding: 18px 20px 72px !important; }
-    .l5c-hero{ grid-template-columns: 1fr !important; justify-items: start; gap: 22px; padding: 24px !important; }
+    .l5c-hero{ grid-template-columns: minmax(0, 1fr) !important; justify-items: start; gap: 22px; padding: 24px !important; }
     .l5c-ring{ width: 116px !important; height: 116px !important; flex: 0 0 116px !important; }
     .l5c-ring span{ width: 94px !important; height: 94px !important; font-size: 1.3rem !important; }
-    .l5c-hero-stats{ grid-template-columns: repeat(3, 1fr); width: 100%; }
+    .l5c-hero-stats{ grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
     .l5c-hero-stat{ padding: 0 14px; }
     .l5c-hero-stat b{ font-size: 1.22rem !important; }
-    .overview-grid, .v2-grid, .v2-quick{ grid-template-columns: 1fr !important; }
+    /* fixed-width columns can't hold "chapters left overall" on one line —
+       let the label wrap instead of letting nowrap clip it at the card edge */
+    .l5c-hero-stat span{ white-space: normal; }
+    .overview-grid, .v2-grid, .v2-quick, .todo-board{ grid-template-columns: minmax(0, 1fr) !important; }
     .settings-grid2{ grid-template-columns: 1fr !important; }
     .card{ padding: 20px !important; }
     .modal-content{ width: calc(100% - 24px); max-height: 92vh; }
@@ -3170,7 +3181,7 @@ body{ background:var(--c-page) !important; color:var(--c-ink); }
 }
 .v2-chip:hover{ background:var(--c-active) !important; color:var(--c-active-ink) !important; border-color:var(--c-active) !important; }
 .v2-muted-note{ color:var(--c-ink-3) !important; font-size:.76rem !important; }
-.v2-page-head h3{ font-size:.96rem !important; font-weight:700 !important; }
+.v2-page-head h2, .v2-page-head h3{ font-size:.96rem !important; font-weight:700 !important; }
 .v2-page-head p{ font-size:.82rem !important; color:var(--c-ink-3) !important; }
 .v2-count{ font-size:.77rem !important; color:var(--c-ink-3) !important; font-weight:600; }
 .v2-notice{
@@ -3239,7 +3250,7 @@ body{ background:var(--c-page) !important; color:var(--c-ink); }
 .modal-title{ font-size:1rem !important; font-weight:700 !important; }
 .settings-body{ padding:6px 22px 22px !important; }
 .settings-section{ border-bottom:1px solid var(--c-line) !important; padding:18px 0 20px !important; }
-.settings-section h4{ color:var(--c-ink-3) !important; font-size:.66rem !important; letter-spacing:.1em; }
+.settings-section h2, .settings-section h4{ color:var(--c-ink-3) !important; font-size:.66rem !important; letter-spacing:.1em; }
 .settings-row, .settings-check{ font-weight:500 !important; font-size:.88rem !important; }
 .settings-check span small{ color:var(--c-ink-3) !important; }
 .close-btn{
@@ -4538,7 +4549,7 @@ tr.sl-ghost{ display:none !important; }
                 </div>
             </div>
             <div class="sidebar-footer">
-                <button id="settingsBtn" class="settings-btn" title="App settings"><span class="material-symbols-rounded" style="font-size:18px;">settings</span> Settings</button>
+                <button id="settingsBtn" class="settings-btn" title="App settings" aria-label="Settings"><span class="material-symbols-rounded" style="font-size:18px;">settings</span> Settings</button>
             </div>
     </div>
 </div>
@@ -4575,7 +4586,7 @@ tr.sl-ghost{ display:none !important; }
         </div>
         <div id="chapterList">
             <div class="welcome-message fade-in">
-                <h3>Begin Your Learning Journey</h3>
+                <h2>Begin Your Learning Journey</h2>
                 <p>Choose a subject from the sidebar to start tracking your academic progress. Each chapter can be marked as completed across four different study methods.</p>
             </div>
         </div>
@@ -4646,7 +4657,7 @@ tr.sl-ghost{ display:none !important; }
         </div>
         <div class="settings-body">
             <div class="settings-section">
-                <h4>Appearance</h4>
+                <h2>Appearance</h2>
                 <div class="settings-row"><span>Theme</span><span class="seg-group"><button class="btn secondary seg-btn" data-cfg-theme="light" type="button">Light</button><button class="btn secondary seg-btn" data-cfg-theme="dark" type="button">Dark</button></span></div>
                 <div class="settings-row"><span>Accent colour</span><span class="accent-group">
                     <button class="accent-dot is-active" data-accent="#5E6AD2" style="background:#5E6AD2" title="Indigo" type="button"></button>
@@ -4660,7 +4671,7 @@ tr.sl-ghost{ display:none !important; }
                 <label class="settings-check"><span>Subject percentages in sidebar <small>Show 68% next to each subject</small></span><input type="checkbox" id="cfgSubjectPct" checked></label>
             </div>
             <div class="settings-section">
-                <h4>Study &amp; Focus</h4>
+                <h2>Study &amp; Focus</h2>
                 <div class="settings-grid2">
                     <label>Daily goal (min)<input class="input" type="number" id="cfgGoal" min="10" max="600"></label>
                     <label>Focus length (min)<input class="input" type="number" id="cfgFocusMin" min="5" max="180"></label>
@@ -4674,12 +4685,12 @@ tr.sl-ghost{ display:none !important; }
             </div>
             <!-- PERSONAL BUILD: the Leaderboard & Privacy section is removed. -->
             <div class="settings-section">
-                <h4>Data</h4>
+                <h2>Data</h2>
                 <div class="settings-row"><span>Backup <small style="display:block;">Download local study data as a JSON file; cloud messages are not included</small></span><button class="btn secondary" id="cfgExport" type="button">Export Backup</button></div>
                 <div class="settings-row"><span>Restore <small style="display:block;">Included local fields replace current values; cloud data is not restored</small></span><label class="btn secondary" style="cursor:pointer;">Import Backup<input type="file" id="cfgImportFile" accept="application/json" hidden></label></div>
             </div>
             <div class="settings-section danger-zone">
-                <h4>Danger Zone</h4>
+                <h2>Danger Zone</h2>
                 <div class="settings-row"><span>Reset all data <small style="display:block;">Erases progress, notes, to-dos, focus sessions &amp; exams on this device</small></span><button id="resetAllBtn" class="btn danger" type="button">Reset All Data</button></div>
             </div>
             <div class="league-status" id="settingsStatus"></div>
@@ -4697,7 +4708,7 @@ tr.sl-ghost{ display:none !important; }
                and a stale browser cache look identical from here. Ask the site
                what it is actually serving and say which one it is. */
             (function () {
-                var SW_CACHE = 'studyleague-v59';
+                var SW_CACHE = 'studyleague-v60';
                 function num(v) {
                     var p = String(v || '').split('.');
                     return (parseInt(p[0], 10) || 0) * 1000 + (parseInt(p[1], 10) || 0);
@@ -6780,7 +6791,7 @@ tr.sl-ghost{ display:none !important; }
                         document.getElementById('subject-subtitle').textContent = 'Choose a section to begin';
                         document.getElementById('chapterList').innerHTML =
                             '<div class="welcome-message fade-in">' +
-                                '<h3>Select a Section</h3>' +
+                                '<h2>Select a Section</h2>' +
                                 '<p>Choose a section from the sidebar to view chapters and start tracking your progress.</p>' +
                             '</div>';
                         updateProgress();
@@ -6827,7 +6838,7 @@ tr.sl-ghost{ display:none !important; }
         if (!chapters.length) {
             chapterList.innerHTML =
                 '<div class="welcome-message fade-in">' +
-                    '<h3>No chapters found</h3>' +
+                    '<h2>No chapters found</h2>' +
                     '<p>Please choose another section.</p>' +
                 '</div>';
             updateProgress();
@@ -6977,7 +6988,7 @@ tr.sl-ghost{ display:none !important; }
                 document.getElementById('subject-subtitle').textContent = 'Choose a section to begin';
                 document.getElementById('chapterList').innerHTML =
                     '<div class="welcome-message fade-in">' +
-                        '<h3>Select a Section</h3>' +
+                        '<h2>Select a Section</h2>' +
                         '<p>Choose a section from the sidebar to view chapters and start tracking your progress.</p>' +
                     '</div>';
             }
@@ -7058,7 +7069,13 @@ tr.sl-ghost{ display:none !important; }
         if (e.target.id === 'notes-modal') closeNotesModal();
     });
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') closeNotesModal();
+        if (e.key === 'Escape') {
+            /* Don't discard in-progress notes: Escape inside the textarea
+               would close the dialog and lose unsaved text. */
+            var t = e.target;
+            if (t && /^(input|textarea|select)$/i.test(t.tagName || '')) return;
+            closeNotesModal();
+        }
     });
 
     window.closeNotesModal = closeNotesModal;
@@ -7708,10 +7725,8 @@ tr.sl-ghost{ display:none !important; }
           } else {
             startTimer();
           }
-          console.log('[Global shortcut] Timer', timerState.running ? 'started' : 'paused');
         } else if (action === 'skip-timer') {
           skipTimer();
-          console.log('[Global shortcut] Session skipped');
         }
       });
     }
@@ -8188,14 +8203,16 @@ tr.sl-ghost{ display:none !important; }
     renderHome();
 
     // =========================
-    // Hide loading screen
+    // Hide loading screen. All app scripts run synchronously during parse, so
+    // the shell is built by the time `load` fires — keep only a short beat
+    // before revealing it instead of a long arbitrary splash.
     // =========================
     window.addEventListener('load', function() {
       var loader = document.getElementById('app-loader');
       if (!loader) return;
       setTimeout(function() {
         loader.classList.add('hidden');
-      }, 1800);
+      }, 900);
     });
 </script>
 <script>
@@ -9425,7 +9442,7 @@ var LEAGUE_FIREBASE_CONFIG = {
                     currentSubject = k; currentSubSubject = 'All';
                     document.querySelector('#main h1').textContent = meta.name;
                     document.getElementById('subject-subtitle').textContent = 'Chapters for this subject will appear here';
-                    document.getElementById('chapterList').innerHTML = '<div class="welcome-message fade-in"><h3>Chapter list coming for ' + meta.name + '</h3><p>This subject is registered in your stream and counts in your profile. Its detailed chapter list can be added next; use Exams to add topics meanwhile.</p></div>';
+                    document.getElementById('chapterList').innerHTML = '<div class="welcome-message fade-in"><h2>Chapter list coming for ' + meta.name + '</h2><p>This subject is registered in your stream and counts in your profile. Its detailed chapter list can be added next; use Exams to add topics meanwhile.</p></div>';
                     if (typeof updateProgress === 'function') updateProgress();
                     if (typeof scrollToTop === 'function') scrollToTop();
                 });
@@ -9514,7 +9531,7 @@ var LEAGUE_FIREBASE_CONFIG = {
 
         var subj = document.createElement('div');
         subj.className = 'settings-section'; subj.id = 'cfgSubjectsSection';
-        subj.innerHTML = '<h4>My Stream & Subjects</h4>' +
+        subj.innerHTML = '<h2>My Stream & Subjects</h2>' +
             '<label style="display:grid;gap:6px;font-weight:600;font-size:.9rem;">Stream<select class="input" id="cfgStream">' +
             ['Humanities','Science','Commerce','Custom'].map(function(st){return '<option value="'+st+'"'+(reg.stream===st?' selected':'')+'>'+st+'</option>';}).join('') + '</select></label>' +
             '<div id="cfgSubjects" class="reg-subjects" style="margin-top:10px;"></div>' +
@@ -9544,7 +9561,7 @@ var LEAGUE_FIREBASE_CONFIG = {
 
         var act = document.createElement('div');
         act.className = 'settings-section'; act.id = 'cfgActivitiesSection';
-        act.innerHTML = '<h4>My checklist steps</h4>' +
+        act.innerHTML = '<h2>My checklist steps</h2>' +
             '<p class="act-lead">Every chapter has the same small checklist — the tick boxes you open when you study. ' +
             'This is that checklist. Rename the steps to match how you study, drag them into the order you use them, ' +
             'or hide the ones you never tick. Ticking a step is what earns points and shows up in the league activity feed.</p>' +
@@ -9620,7 +9637,7 @@ var LEAGUE_FIREBASE_CONFIG = {
 
         var test = document.createElement('div');
         test.className = 'settings-section'; test.id = 'cfgTestSection';
-        test.innerHTML = '<h4>Test Panel (test build only)</h4>' +
+        test.innerHTML = '<h2>Test Panel (test build only)</h2>' +
             '<div class="league-row"><button class="btn secondary" id="testFocus60" type="button">+ Add 60 test focus min (today)</button>' +
             '<button class="btn secondary" id="testFinalize" type="button">Finalize This Week Now</button></div>' +
             '<div class="league-row" style="margin-top:8px;"><button class="btn secondary" id="testResetSeason" type="button">Reset My Season (local)</button></div>' +
@@ -11371,6 +11388,7 @@ var LEAGUE_FIREBASE_CONFIG = {
         var b = el('button', 'v2-icon-btn ' + (cls || ''));
         b.type = 'button';
         b.setAttribute('data-v2proxy', targetId);
+        b.setAttribute('aria-label', 'Toggle theme');
         b.innerHTML = icon(svgName);
         b.addEventListener('click', function () {
             var real = $(targetId);
@@ -11400,14 +11418,33 @@ var LEAGUE_FIREBASE_CONFIG = {
        degrade the app's own ligature icons to neutral shapes instead of words */
     (function iconFontGuard() {
         function check() {
+            /* The stylesheet failed outright (blocked CDN, offline): no
+               @font-face will ever exist, so fonts.check() would answer a
+               vacuous "true". Never lift the fallback in that case. */
+            if (window.__slFontsFailed) {
+                document.documentElement.classList.add('v2-noiconfont');
+                return;
+            }
             var missing = false;
             try {
-                if (document.fonts && document.fonts.check) missing = !document.fonts.check('24px "Material Symbols Rounded"');
+                if (window.__slFontsLoaded) {
+                    if (document.fonts && document.fonts.check) missing = !document.fonts.check('24px "Material Symbols Rounded"');
+                } else {
+                    missing = true;   // stylesheet still in flight — degrade for now
+                }
             } catch (e) { missing = false; }
+            /* Slow network: once the font actually arrives, lift the fallback
+               so the real icons come back. */
             if (missing) document.documentElement.classList.add('v2-noiconfont');
+            else document.documentElement.classList.remove('v2-noiconfont');
         }
         setTimeout(check, 1400);
         setTimeout(check, 3500);
+        var link = document.getElementById('slFontsLink');
+        if (link) link.addEventListener('load', check);
+        if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+            document.fonts.ready.then(check).catch(function () {});
+        }
     })();
 
     // mobile drawer
@@ -11443,7 +11480,11 @@ var LEAGUE_FIREBASE_CONFIG = {
         else if (SHELL_TAB[S.tab]) active = S.tab;        // we moved: trust our tab
         else active = mapped || 'subjects';
 
-        navItems.forEach(function (n) { n.classList.toggle('is-active', n.dataset.v2go === active); });
+        navItems.forEach(function (n) {
+            var on = n.dataset.v2go === active;
+            n.classList.toggle('is-active', on);
+            if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current');
+        });
         // keep the visible heading and the nav label saying the same word
         var h1n = h1El();
         if (h1n && h1n.textContent.trim() === 'Shared Notes') h1n.textContent = 'Notes';
@@ -11539,10 +11580,10 @@ var LEAGUE_FIREBASE_CONFIG = {
         var wrap = el('div', 'v2-quick');
         wrap.id = 'v2Quick';
         [
-            ['focus', 'clock', 'Start a focus session', 'Pomodoro timer & breaks'],
-            ['#todoBoard', 'checklist', "Today's tasks", 'Jump to your plan'],
-            ['exams', 'note', 'Review exam topics', 'Priority & progress'],
-            ['league', 'trophy', 'See the standings', 'Your class league']
+        ['focus', 'clock', 'Start a focus session', 'Pomodoro timer & breaks'],
+        ['#todoBoard', 'checklist', "Today's tasks", 'Jump to your plan'],
+        ['exams', 'note', 'Review exam topics', 'Priority & progress'],
+        ['subjects', 'book', 'Browse your syllabus', 'Subjects & chapters']
         ].forEach(function (c) {
             var b = el('button', 'v2-quick-card',
                 '<span class="v2-quick-icon">' + icon(c[1]) + '</span>' +
@@ -11818,7 +11859,7 @@ var LEAGUE_FIREBASE_CONFIG = {
         var rows = subjectRows();
         list.innerHTML = '';
         list.appendChild(el('div', 'v2-page-head',
-            '<div><h3>Your subjects</h3><p>' + rows.length + ' subjects in your stream · progress updates as you check chapters</p></div>' +
+            '<div><h2>Your subjects</h2><p>' + rows.length + ' subjects in your stream · progress updates as you check chapters</p></div>' +
             '<span class="v2-count">Overall ' + (($('heroRingText') || {}).textContent || '0%') + '</span>'));
 
         if (!rows.length) {
@@ -11894,7 +11935,7 @@ var LEAGUE_FIREBASE_CONFIG = {
         list.innerHTML = '';
         syncBackButton(true);
         list.appendChild(el('div', 'v2-page-head',
-            '<div><h3>' + esc(name) + '</h3><p>Pick a section to open its chapter list.</p></div>'));
+            '<div><h2>' + esc(name) + '</h2><p>Pick a section to open its chapter list.</p></div>'));
         var grid = el('div', 'v2-grid');
         chips.forEach(function (c) {
             var card = el('button', 'v2-subject');
@@ -12181,7 +12222,12 @@ var LEAGUE_FIREBASE_CONFIG = {
     // first paint: home is already rendered by the app at this point
     var lastView = null;
     try { lastView = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); } catch (e) { lastView = null; }
-    var canRestore = !!(lastView && (TABS[lastView.tab] || (lastView.tab === 'section' && lastView.subject)));
+    /* Only tabs the shell still exposes may be restored: earlier builds stored
+       league/notes/activity/messages before those routes were removed, and
+       reviving them would reopen screens that no longer exist in the nav. */
+    var NAV_TABS = {};
+    NAV.forEach(function (g) { g.items.forEach(function (k) { NAV_TABS[k] = 1; }); });
+    var canRestore = !!(lastView && ((TABS[lastView.tab] && NAV_TABS[lastView.tab]) || (lastView.tab === 'section' && lastView.subject)));
     setTab('overview');
 
     // then jump back to the tab (or chapter section) the user was on last time
@@ -12520,7 +12566,7 @@ var LEAGUE_FIREBASE_CONFIG = {
             sec.className = 'settings-section';
             sec.id = 'slAcctSection';
             sec.innerHTML =
-                '<h4>Account</h4>' +
+                '<h2>Account</h2>' +
                 '<div class="sl-acct">' +
                     '<span class="sl-acct-img" id="slAcctImg"></span>' +
                     '<span class="sl-acct-b"><b id="slAcctName">Not signed in</b><small id="slAcctMail">Sign in to sync your league across devices</small></span>' +
@@ -14788,6 +14834,119 @@ var LEAGUE_FIREBASE_CONFIG = {
 })();
 </script>
 
+<script>
+/* ============================================================================
+   DIALOG ACCESSIBILITY LAYER
+   The app opens its dialogs by toggling `display` on .modal elements from many
+   different places, so this layer observes those transitions instead of
+   patching every call site: dialog role/aria, background inert, focus into the
+   dialog on open, focus restored to the invoker on close, and Escape closing
+   the topmost dismissible dialog (never the first-run welcome gate).
+   ========================================================================== */
+(function () {
+    'use strict';
+    var IDS = ['regModal', 'profileModal', 'noteModal', 'snUploadModal',
+               'settingsModal', 'inboxModal', 'notes-modal', 'appDlgModal'];
+    var lastInvoker = null;
+
+    function isOpen(m) { return !!m && getComputedStyle(m).display !== 'none'; }
+    function openModals() {
+        return IDS.map(function (id) { return document.getElementById(id); }).filter(isOpen);
+    }
+    function setBackgroundInert(on) {
+        ['main', 'sidebar'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+        });
+    }
+    function focusFirst(m) {
+        var list = m.querySelectorAll('button, [href], input, select, textarea, [tabindex]');
+        for (var i = 0; i < list.length; i++) {
+            var el = list[i];
+            if (el.disabled || el.tabIndex < 0 || el.getAttribute('aria-hidden') === 'true') continue;
+            try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+            if (document.activeElement === el) return;
+        }
+        try { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function enhance(m) {
+        m.setAttribute('role', 'dialog');
+        m.setAttribute('aria-modal', 'true');
+        var t = m.querySelector('.modal-title');
+        if (t) {
+            if (!t.id) t.id = 'sl-title-' + m.id;
+            m.setAttribute('aria-labelledby', t.id);
+        }
+        /* Close buttons whose only label is the icon-font ligature lose their
+           accessible name whenever the icon font is unavailable. */
+        Array.prototype.forEach.call(m.querySelectorAll('.close-btn'), function (b) {
+            if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'Close');
+        });
+    }
+    function handleOpen(m) {
+        enhance(m);
+        if (openModals().length === 1) {
+            var ae = document.activeElement;
+            if (ae && ae !== document.body && !m.contains(ae)) lastInvoker = ae;
+            setBackgroundInert(true);
+        }
+        if (!m.contains(document.activeElement)) focusFirst(m);
+    }
+    function handleClose() {
+        if (openModals().length) {
+            /* a nested dialog closed: keep focus inside the one still open */
+            var still = openModals()[openModals().length - 1];
+            if (!still.contains(document.activeElement)) focusFirst(still);
+            return;
+        }
+        setBackgroundInert(false);
+        var inv = lastInvoker; lastInvoker = null;
+        if (inv && document.contains(inv) && !inv.closest('[inert]')) {
+            try { inv.focus({ preventScroll: true }); } catch (e) {}
+        }
+    }
+    function watch(m) {
+        if (m.__slDlgA11y) return;
+        m.__slDlgA11y = true;
+        var wasOpen = isOpen(m);
+        if (wasOpen) handleOpen(m);
+        new MutationObserver(function () {
+            var now = isOpen(m);
+            if (now === wasOpen) return;
+            wasOpen = now;
+            if (now) handleOpen(m); else handleClose();
+        }).observe(m, { attributes: true, attributeFilter: ['style'] });
+    }
+    function scan() { IDS.forEach(function (id) { var m = document.getElementById(id); if (m) watch(m); }); }
+    scan();
+    /* appDlgModal is created lazily by the confirm/alert dialogs */
+    new MutationObserver(scan).observe(document.body, { childList: true });
+
+    /* Escape: close the topmost dismissible dialog, but let inner popups
+       (custom selects, calendars, exam picker, combo boxes) and text fields
+       consume Escape first. */
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || e.defaultPrevented) return;
+        var open = openModals();
+        if (!open.length) return;
+        var t = e.target;
+        if (t && t.closest && (t.closest('.cselect, .cdate, .sl-exam-picker') ||
+            t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName || ''))) return;
+        if (document.querySelector('.cselect-menu[style*="block"], .ccal[style*="block"]')) return;
+        var m = open[open.length - 1];
+        if (m.id === 'regModal') return;              // first-run gate: no dismiss
+        if (m.id === 'appDlgModal') {
+            var cancel = m.querySelector('#appDlgCancel'), ok = m.querySelector('#appDlgOk');
+            var pick = (cancel && cancel.style.display !== 'none') ? cancel : ok;
+            if (pick) { e.preventDefault(); pick.click(); }
+            return;
+        }
+        var btn = m.querySelector('.close-btn, [data-close-settings], [data-close-inbox], [data-close-profile], [data-close-note]');
+        if (btn) { e.preventDefault(); btn.click(); }
+    });
+})();
+</script>
 
 </body>
 </html>
