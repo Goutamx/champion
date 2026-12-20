@@ -279,18 +279,20 @@
     border-color: rgba(255,255,255,.13) !important;
   }
 
-  /* Reserve the blue glow for real primary actions; presets stay quiet glass. */
-  .btn:not(.secondary):not(.preset):not(.danger), .todo-add-btn, .todo-input-row button {
-    background: linear-gradient(145deg, #548cff, #3471e8) !important;
+  /* Reserve the blue glow for real primary actions; presets stay quiet glass.
+     Gradient stops are the AA-safe blues (white text ≥4.5:1 on both ends —
+     the old #548cff/#5d91ff tops were ~3.2:1). Armed (red) buttons stay red. */
+  .btn:not(.secondary):not(.preset):not(.danger):not(.is-armed), .todo-add-btn, .todo-input-row button {
+    background: linear-gradient(145deg, #2f6be5, #2563EB) !important;
     color: #fff !important;
     border: 1px solid rgba(255,255,255,.38) !important;
-    box-shadow: 0 7px 20px rgba(52,113,232,.24), inset 0 1px 0 rgba(255,255,255,.4) !important;
+    box-shadow: 0 7px 20px rgba(37,99,235,.24), inset 0 1px 0 rgba(255,255,255,.4) !important;
   }
-  [data-theme="dark"] .btn:not(.secondary):not(.preset):not(.danger),
+  [data-theme="dark"] .btn:not(.secondary):not(.preset):not(.danger):not(.is-armed),
   [data-theme="dark"] .todo-add-btn, [data-theme="dark"] .todo-input-row button {
-    background: linear-gradient(145deg, #5d91ff, #3975ed) !important;
+    background: linear-gradient(145deg, #3270e6, #2563EB) !important;
     color: #fff !important;
-    box-shadow: 0 7px 22px rgba(37,95,223,.35), inset 0 1px 0 rgba(255,255,255,.32) !important;
+    box-shadow: 0 7px 22px rgba(37,99,235,.35), inset 0 1px 0 rgba(255,255,255,.32) !important;
   }
   .btn.preset {
     background: linear-gradient(145deg, rgba(255,255,255,.46), rgba(255,255,255,.18)) !important;
@@ -304,4 +306,22 @@
     border-color: rgba(255,255,255,.16) !important;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.1) !important;
   }
+}
+
+/* The dock wraps to two rows at 701–1180px (brand+settings above the nav
+   row). Its fixed 82px height would clip that wrap and spill content outside
+   the pill — let it grow, and give content matching clearance so the last
+   card isn't hidden behind the taller dock. Scoped to 701px+ so it never
+   touches the phone header (<=700px keeps ios.css's 58px sticky bar). */
+@media (min-width: 701px) and (max-width: 1180px) {
+  #sidebar { height: auto !important; min-height: 82px; }
+}
+@media (min-width: 701px) and (max-width: 1180px) {
+  .content-area { padding-bottom: 176px !important; }
+}
+
+/* Reduced motion: this file's !important transition outranks the global
+   .01ms reset in ios.css — neutralize it here so hover lifts don't animate. */
+@media (prefers-reduced-motion: reduce) {
+  .v2-nav-item { transition: none !important; }
 }
