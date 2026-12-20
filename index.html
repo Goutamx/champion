@@ -159,7 +159,7 @@
 
         body {
             font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-            background: radial-gradient(circle at top left, #f5f7ff 0, var(--bg-main) 40%);
+            background: radial-gradient(circle at top left, #eef0f4 0, var(--bg-main) 40%);
             color: var(--text-main);
             display: flex;
             height: 100vh;
@@ -393,7 +393,7 @@
                top header scrolls away instead of staying pinned. */
             overflow-y: auto;
             min-height: 0;
-            background: radial-gradient(circle at top left, #f5f7ff 0, var(--bg-main) 40%);
+            background: radial-gradient(circle at top left, #eef0f4 0, var(--bg-main) 40%);
             position: relative;
             transition: background 0.3s ease;
         }
@@ -1724,7 +1724,7 @@
             border-radius: var(--radius-sm); box-shadow: none !important; font-weight: 600;
         }
         .btn:hover, .todo-add-btn:hover, .view-btn:hover { transform: none; box-shadow: none !important; background: #000000; }
-        [data-theme="dark"] .btn, [data-theme="dark"] .todo-add-btn, [data-theme="dark"] .view-btn { background: #F5F5F4; color: #111111; border-color: #F5F5F4; }
+        [data-theme="dark"] .btn, [data-theme="dark"] .todo-add-btn, [data-theme="dark"] .view-btn { background: #1A1C24; color: #F5F5F4; border-color: #2E3042; }
         .btn.secondary, .btn.preset {
             background: var(--bg-card); color: var(--text-main); border: 1px solid var(--l5c-border);
         }
@@ -1859,7 +1859,7 @@
         .settings-grid2 label { display:grid; gap:6px; font-size:.85rem; font-weight:600; color:var(--text-muted); }
         .seg-group, .accent-group { display:flex; gap:7px; align-items:center; }
         .seg-btn.is-active { background:#111 !important; color:#fff !important; border-color:#111 !important; }
-        [data-theme="dark"] .seg-btn.is-active { background:#F5F5F4 !important; color:#111 !important; }
+        [data-theme="dark"] .seg-btn.is-active { background:#2A2D38 !important; color:#F5F5F4 !important; border-color:#3C4152 !important; }
         .accent-dot { width:26px; height:26px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
         .accent-dot.is-active { border-color:var(--text-main); box-shadow:0 0 0 2px var(--bg-card) inset; }
         .danger-zone { border-color:rgba(220,38,38,.35); }
@@ -4710,7 +4710,7 @@ tr.sl-ghost{ display:none !important; }
                and a stale browser cache look identical from here. Ask the site
                what it is actually serving and say which one it is. */
             (function () {
-                var SW_CACHE = 'studyleague-v61';
+                var SW_CACHE = 'studyleague-v62';
                 function num(v) {
                     var p = String(v || '').split('.');
                     return (parseInt(p[0], 10) || 0) * 1000 + (parseInt(p[1], 10) || 0);
@@ -11470,6 +11470,31 @@ var LEAGUE_FIREBASE_CONFIG = {
     };
     var SHELL_TAB = { overview: 1, subjects: 1, focus: 1, exams: 1, league: 1,
                       activity: 1, messages: 1, notes: 1, profile: 1 };
+    /* Drifting selection pill for the bottom dock: position under the active
+       item; CSS transitions handle the glide. Reduced-motion = instant jump. */
+    function placeNavIndicator(activeEl) {
+        if (!navHost) return;
+        var ind = navHost.querySelector('.v2-nav-indicator');
+        if (!ind) {
+            ind = document.createElement('span');
+            ind.className = 'v2-nav-indicator';
+            ind.setAttribute('aria-hidden', 'true');
+            var navEl = navHost.querySelector('.v2-nav') || navHost;
+            navEl.insertBefore(ind, navEl.firstChild);
+        }
+        if (!activeEl) { ind.classList.remove('is-on'); return; }
+        var navEl = ind.parentElement;
+        var nr = navEl.getBoundingClientRect();
+        var ar = activeEl.getBoundingClientRect();
+        if (!nr.width || !ar.width) { ind.classList.remove('is-on'); return; }
+        ind.style.setProperty('--nav-ind-x', Math.round(ar.left - nr.left) + 'px');
+        ind.style.setProperty('--nav-ind-w', Math.round(ar.width) + 'px');
+        ind.classList.add('is-on');
+    }
+    window.addEventListener('resize', function () {
+        placeNavIndicator(navHost && navHost.querySelector('.v2-nav-item.is-active'));
+    });
+
     function syncNav(view) {
         /* The app owns the <h1> and it lags behind what the user actually chose:
            building the Activity page briefly shows "Leaderboard", and the Notes
@@ -11487,6 +11512,7 @@ var LEAGUE_FIREBASE_CONFIG = {
             n.classList.toggle('is-active', on);
             if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current');
         });
+        placeNavIndicator(navHost && navHost.querySelector('.v2-nav-item.is-active'));
         // keep the visible heading and the nav label saying the same word
         var h1n = h1El();
         if (h1n && h1n.textContent.trim() === 'Shared Notes') h1n.textContent = 'Notes';
