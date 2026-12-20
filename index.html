@@ -1610,21 +1610,22 @@
            PC-first. Appended last so it overrides the original theme.
            ============================================================ */
         :root {
-            --bg-main: #FFFFFF;
-            --bg-card: #FFFFFF;
-            --bg-input: #F7F7F5;
-            --bg-input-focus: #FFFFFF;
-            --bg-chip: #F7F7F5;
+            /* Soft warm off-white palette — replaces stark #FFFFFF to reduce eye strain. */
+            --bg-main: #F4F1EB;
+            --bg-card: #FBF9F5;
+            --bg-input: #EFECE5;
+            --bg-input-focus: #FBF9F5;
+            --bg-chip: #EFECE5;
             --bg-chip-success: #EAF7EE;
             --bg-chip-error: #FDECEC;
             --primary: #111111;
             --primary-dark: #000000;
             --text-main: #111111;
-            --text-muted: #71716B;
-            --text-soft: #71716B;
+            --text-muted: #6B6963;
+            --text-soft: #6B6963;
             --success: #15803D;
             --error: #DC2626;
-            --icon-bg: #F7F7F5;
+            --icon-bg: #EFECE5;
             --icon-color: #55534E;
             --accent-primary-text: #FFFFFF;
             --shadow-soft: 0 0 0 rgba(0,0,0,0);
@@ -1634,27 +1635,28 @@
             --radius-lg: 12px;
             --radius-md: 10px;
             --radius-sm: 8px;
-            --toggle-bg: #E8E8E6;
+            --toggle-bg: #E4E1DA;
             --toggle-bg-active: #111111;
             --accent-gold: #5E6AD2;
-            --l5c-border: #E8E8E6;
+            --l5c-border: #E0DDD5;
             --l5c-indigo: #5E6AD2;
         }
         [data-theme="dark"] {
-            --bg-main: #0F0F10;
-            --bg-card: #171718;
-            --bg-input: #222224;
-            --bg-input-focus: #222224;
-            --bg-chip: #222224;
+            /* Deep navy-plum dark base — comfortable, not pure black. */
+            --bg-main: #0E0F16;
+            --bg-card: #161823;
+            --bg-input: #1C1E2B;
+            --bg-input-focus: #1C1E2B;
+            --bg-chip: #1C1E2B;
             --primary: #F5F5F4;
             --primary-dark: #FFFFFF;
             --text-main: #F5F5F4;
-            --text-muted: #A3A3A3;
-            --text-soft: #A3A3A3;
-            --icon-bg: #222224;
-            --icon-color: #A3A3A3;
+            --text-muted: #A8A9B8;
+            --text-soft: #A8A9B8;
+            --icon-bg: #1C1E2B;
+            --icon-color: #A8A9B8;
             --accent-primary-text: #111111;
-            --l5c-border: #2A2A2C;
+            --l5c-border: #2E3042;
         }
         body, #main, [data-theme="dark"] #main { background: var(--bg-main); }
         #sidebar {
@@ -2783,31 +2785,31 @@ body.v2-nav-open .v2-scrim{ opacity: 1; pointer-events: auto; }
    Shadows removed (hover = border + 1px shadow at most)
    ========================================================================== */
 :root{
-    --c-page:#FFFFFF;
-    --c-bar:#FBFBFA;
-    --c-bg:#FFFFFF;
-    --c-line:#E8E8E6;
-    --c-line-strong:#D8D8D3;
+    --c-page:#F4F1EB;
+    --c-bar:#F9F7F2;
+    --c-bg:#FBF9F5;
+    --c-line:#E2DFD7;
+    --c-line-strong:#D0CDC4;
     --c-ink:#111111;
     --c-ink-2:#55534E;
-    --c-ink-3:#8A8A85;
-    --c-fill:#F7F7F5;
-    --c-hover:#F1F1EE;
+    --c-ink-3:#6B6963;
+    --c-fill:#EFECE5;
+    --c-hover:#EAE7DF;
     --c-active:#111111;
     --c-active-ink:#FFFFFF;
     --c-danger:#B42318;
 }
 [data-theme="dark"]{
-    --c-page:#0F0F10;
-    --c-bar:#131314;
-    --c-bg:#171718;
-    --c-line:#2A2A2C;
-    --c-line-strong:#3A3A3D;
+    --c-page:#0E0F16;
+    --c-bar:#12141D;
+    --c-bg:#161823;
+    --c-line:#2E3042;
+    --c-line-strong:#3C3F55;
     --c-ink:#F5F5F4;
-    --c-ink-2:#C9C9C5;
-    --c-ink-3:#A3A3A3;
-    --c-fill:#222224;
-    --c-hover:#262628;
+    --c-ink-2:#C9CAD6;
+    --c-ink-3:#A8A9B8;
+    --c-fill:#1C1E2B;
+    --c-hover:#222433;
     --c-active:#F5F5F4;
     --c-active-ink:#111111;
     --c-danger:#FF7B72;
@@ -4708,7 +4710,7 @@ tr.sl-ghost{ display:none !important; }
                and a stale browser cache look identical from here. Ask the site
                what it is actually serving and say which one it is. */
             (function () {
-                var SW_CACHE = 'studyleague-v60';
+                var SW_CACHE = 'studyleague-v61';
                 function num(v) {
                     var p = String(v || '').split('.');
                     return (parseInt(p[0], 10) || 0) * 1000 + (parseInt(p[1], 10) || 0);

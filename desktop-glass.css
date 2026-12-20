@@ -1,19 +1,38 @@
 /* Desktop liquid-glass treatment inspired by floating desktop media controls.
    Presentation-only: all navigation items remain the existing interactive nodes. */
+
+/* Shared glass tokens — one place to tune fill, blur, saturation, edge, shadow
+   so every panel reads as the same material. Used by the rules below. */
+:root {
+  --glass-blur: 36px;
+  --glass-sat: 195%;
+  --glass-edge: inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(255,255,255,.22);
+  --glass-edge-dark: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.05);
+  --glass-shadow: 0 20px 48px rgba(56,51,43,.11), 0 3px 9px rgba(56,51,43,.045);
+  --glass-shadow-dark: 0 20px 50px rgba(0,0,0,.32), 0 4px 12px rgba(0,0,0,.18);
+  --glass-fill: linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,252,246,.22));
+  --glass-fill-dark: linear-gradient(135deg, rgba(58,62,84,.52), rgba(24,26,38,.4));
+  --glass-border: rgba(255,255,255,.72);
+  --glass-border-dark: rgba(180,186,220,.22);
+}
+
 @media (min-width: 701px) {
   body {
     background:
-      radial-gradient(ellipse at 8% 8%, rgba(126,164,255,.24), transparent 35%),
-      radial-gradient(ellipse at 92% 22%, rgba(237,179,129,.25), transparent 36%),
-      radial-gradient(ellipse at 55% 98%, rgba(171,151,226,.2), transparent 38%),
-      linear-gradient(145deg, #f1eee7, #e9e7e3 55%, #f2eee8) !important;
+      radial-gradient(ellipse at 8% 8%, rgba(126,164,255,.3), transparent 38%),
+      radial-gradient(ellipse at 92% 22%, rgba(237,179,129,.3), transparent 40%),
+      radial-gradient(ellipse at 55% 98%, rgba(171,151,226,.26), transparent 42%),
+      linear-gradient(145deg, #f1eee7, #e8e5df 55%, #f0ebe4) !important;
     background-attachment: fixed !important;
   }
   [data-theme="dark"] body {
+    /* Navy + plum wash so translucent glass has visible colour to reveal
+       at any zoom level — flat near-black made blur look like nothing. */
     background:
-      radial-gradient(ellipse at 8% 8%, rgba(54,87,163,.28), transparent 36%),
-      radial-gradient(ellipse at 92% 20%, rgba(131,78,115,.2), transparent 34%),
-      linear-gradient(145deg, #101116, #171820 58%, #101115) !important;
+      radial-gradient(ellipse at 8% 6%, rgba(64,96,188,.4), transparent 40%),
+      radial-gradient(ellipse at 92% 18%, rgba(148,86,128,.32), transparent 38%),
+      radial-gradient(ellipse at 40% 100%, rgba(72,64,140,.28), transparent 45%),
+      linear-gradient(145deg, #0d0e16, #141522 55%, #0e0f18) !important;
     background-attachment: fixed !important;
   }
   #sidebar {
@@ -80,24 +99,27 @@
   .content-area { padding: 26px 64px 110px !important; }
   .main-header h1 { font-size: clamp(2.25rem, 3.2vw, 3.1rem) !important; }
 
-  /* Layered, specular glass on content panels: visible reflections, not just pale cards. */
+  /* Layered, specular glass on content panels: translucent enough to reveal
+     the navy/plum (dark) or warm (light) wash behind them. */
   .card, .subject-card, .todo-column, .chapter-row, .welcome-message,
-  .reg-subjects, .v2-stat, .overview-card, .focus-card, .exam-card, .insights-card {
-    background: linear-gradient(145deg, rgba(255,255,255,.62), rgba(255,255,255,.32)) !important;
-    border: 1px solid rgba(255,255,255,.82) !important;
-    box-shadow: 0 20px 48px rgba(56,51,43,.105), 0 3px 9px rgba(56,51,43,.04),
-      inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.24) !important;
-    backdrop-filter: saturate(190%) blur(30px); -webkit-backdrop-filter: saturate(190%) blur(30px);
+  .reg-subjects, .v2-stat, .overview-card, .focus-card, .exam-card, .insights-card,
+  .v2-subject, .v2-quick-card {
+    background: var(--glass-fill) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-edge) !important;
+    backdrop-filter: saturate(var(--glass-sat)) blur(var(--glass-blur));
+    -webkit-backdrop-filter: saturate(var(--glass-sat)) blur(var(--glass-blur));
   }
   [data-theme="dark"] .card, [data-theme="dark"] .subject-card,
   [data-theme="dark"] .todo-column, [data-theme="dark"] .chapter-row,
   [data-theme="dark"] .welcome-message, [data-theme="dark"] .reg-subjects,
   [data-theme="dark"] .v2-stat, [data-theme="dark"] .overview-card,
   [data-theme="dark"] .focus-card, [data-theme="dark"] .exam-card,
-  [data-theme="dark"] .insights-card {
-    background: linear-gradient(145deg, rgba(53,54,64,.72), rgba(31,32,40,.68)) !important;
-    border-color: rgba(255,255,255,.17) !important;
-    box-shadow: 0 20px 48px rgba(0,0,0,.27), inset 0 1px 0 rgba(255,255,255,.14) !important;
+  [data-theme="dark"] .insights-card,
+  [data-theme="dark"] .v2-subject, [data-theme="dark"] .v2-quick-card {
+    background: var(--glass-fill-dark) !important;
+    border-color: var(--glass-border-dark) !important;
+    box-shadow: var(--glass-shadow-dark), var(--glass-edge-dark) !important;
   }
   .card, .subject-card, .todo-column, .chapter-row { border-radius: 24px !important; }
   .subject-card:hover, .chapter-row:hover, .card:hover {
@@ -110,14 +132,16 @@
     box-shadow: 0 25px 58px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.17) !important;
   }
   .l5c-hero {
-    background: linear-gradient(120deg, rgba(255,255,255,.74), rgba(255,255,255,.34)) !important;
-    border: 1px solid rgba(255,255,255,.88) !important;
-    box-shadow: 0 24px 60px rgba(67,74,107,.14), inset 0 1px 0 rgba(255,255,255,.98) !important;
-    backdrop-filter: saturate(190%) blur(32px); -webkit-backdrop-filter: saturate(190%) blur(32px);
+    background: linear-gradient(120deg, rgba(255,255,255,.6), rgba(255,252,246,.3)) !important;
+    border: 1px solid rgba(255,255,255,.8) !important;
+    box-shadow: 0 24px 60px rgba(67,74,107,.14), inset 0 1px 0 rgba(255,255,255,.95) !important;
+    backdrop-filter: saturate(var(--glass-sat)) blur(var(--glass-blur));
+    -webkit-backdrop-filter: saturate(var(--glass-sat)) blur(var(--glass-blur));
   }
   [data-theme="dark"] .l5c-hero {
-    background: linear-gradient(120deg, rgba(57,59,70,.82), rgba(31,32,40,.68)) !important;
-    border-color: rgba(255,255,255,.2) !important;
+    background: linear-gradient(120deg, rgba(54,58,82,.62), rgba(24,26,38,.48)) !important;
+    border-color: var(--glass-border-dark) !important;
+    box-shadow: var(--glass-shadow-dark), var(--glass-edge-dark) !important;
   }
   .modal-content {
     background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(246,246,249,.58)) !important;
@@ -172,7 +196,11 @@
     box-shadow: 0 7px 20px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.22) !important;
   }
   .v2-top-right { margin-left: 0; }
-  .content-area { padding-bottom: 150px !important; }
+  /* Clear the floating dock (82px + 24px inset + breathing room) so content
+     can always be scrolled fully out from under the glass pill. */
+  .content-area { padding-bottom: 180px !important; }
+  /* #main (not html) is the scroll container — anchor jumps must clear the dock. */
+  html, #main { scroll-padding-bottom: 140px; }
 
   /* Glass treatment extends to small UI: controls, chips, inputs, timers, and cards. */
   .btn, .view-btn, .todo-add-btn, .todo-input-row button, .icon-btn,
@@ -185,8 +213,8 @@
   }
   .btn.secondary, .view-btn, .icon-btn, .checkbox-item, .v2-chip,
   .todo-item, .activity-item, .note-card {
-    background: linear-gradient(145deg, rgba(255,255,255,.48), rgba(255,255,255,.2)) !important;
-    border: 1px solid rgba(255,255,255,.68) !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.44), rgba(255,252,246,.18)) !important;
+    border: 1px solid rgba(255,255,255,.66) !important;
     box-shadow: 0 7px 18px rgba(49,47,41,.07), inset 0 1px 0 rgba(255,255,255,.82) !important;
   }
   [data-theme="dark"] .btn.secondary, [data-theme="dark"] .view-btn,
@@ -194,19 +222,30 @@
   [data-theme="dark"] .v2-chip, [data-theme="dark"] .todo-item,
   [data-theme="dark"] .activity-item, [data-theme="dark"] .note-card {
     background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045)) !important;
-    border-color: rgba(255,255,255,.18) !important;
+    border-color: rgba(180,186,220,.24) !important;
     box-shadow: 0 7px 18px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.12) !important;
   }
   .input, input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), select, textarea {
-    background: linear-gradient(145deg, rgba(255,255,255,.48), rgba(255,255,255,.25)) !important;
-    border-color: rgba(255,255,255,.72) !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.86), 0 3px 10px rgba(49,47,41,.035) !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.44), rgba(255,252,246,.22)) !important;
+    border-color: rgba(255,255,255,.68) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.84), 0 3px 10px rgba(49,47,41,.035) !important;
   }
   [data-theme="dark"] .input, [data-theme="dark"] input,
   [data-theme="dark"] select, [data-theme="dark"] textarea {
     background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.035)) !important;
-    border-color: rgba(255,255,255,.17) !important;
+    border-color: rgba(180,186,220,.26) !important;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important;
+  }
+  /* Placeholder must stay readable over glass inputs (task field, etc.). */
+  .input::placeholder, input::placeholder, textarea::placeholder {
+    color: #63615B !important;
+    opacity: 1 !important;
+  }
+  [data-theme="dark"] .input::placeholder,
+  [data-theme="dark"] input::placeholder,
+  [data-theme="dark"] textarea::placeholder {
+    color: #9A9CB0 !important;
+    opacity: 1 !important;
   }
   .btn:not(.secondary), .todo-add-btn, .todo-input-row button {
     box-shadow: 0 8px 20px color-mix(in srgb, var(--v2-accent) 30%, transparent),
@@ -234,13 +273,17 @@
     text-shadow: 0 1px 5px rgba(0,0,0,.4);
   }
 
-  /* Give content panels a distinct translucent edge instead of reading as opaque slabs. */
+  /* Re-assert the shared glass material on every panel class (including
+     timer/settings cards) so nothing falls back to an opaque Option C fill. */
   .card, .subject-card, .todo-column, .chapter-row, .welcome-message,
   .reg-subjects, .v2-stat, .overview-card, .focus-card, .exam-card,
-  .insights-card, .timer-card, .settings-card {
-    background: linear-gradient(135deg, rgba(255,255,255,.54), rgba(255,255,255,.2)) !important;
-    backdrop-filter: saturate(205%) blur(34px); -webkit-backdrop-filter: saturate(205%) blur(34px);
-    border-color: rgba(255,255,255,.76) !important;
+  .insights-card, .timer-card, .settings-card,
+  .v2-subject, .v2-quick-card {
+    background: var(--glass-fill) !important;
+    backdrop-filter: saturate(var(--glass-sat)) blur(var(--glass-blur));
+    -webkit-backdrop-filter: saturate(var(--glass-sat)) blur(var(--glass-blur));
+    border-color: var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-edge) !important;
   }
   [data-theme="dark"] .card, [data-theme="dark"] .subject-card,
   [data-theme="dark"] .todo-column, [data-theme="dark"] .chapter-row,
@@ -248,10 +291,36 @@
   [data-theme="dark"] .v2-stat, [data-theme="dark"] .overview-card,
   [data-theme="dark"] .focus-card, [data-theme="dark"] .exam-card,
   [data-theme="dark"] .insights-card, [data-theme="dark"] .timer-card,
-  [data-theme="dark"] .settings-card {
-    background: linear-gradient(135deg, rgba(63,66,82,.62), rgba(29,31,42,.48)) !important;
-    border-color: rgba(255,255,255,.2) !important;
-    box-shadow: 0 20px 50px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.15) !important;
+  [data-theme="dark"] .settings-card,
+  [data-theme="dark"] .v2-subject, [data-theme="dark"] .v2-quick-card {
+    background: var(--glass-fill-dark) !important;
+    border-color: var(--glass-border-dark) !important;
+    box-shadow: var(--glass-shadow-dark), var(--glass-edge-dark) !important;
+  }
+
+  /* Subject cards & quick tiles: glass in every interactive state. */
+  .v2-subject:hover, .v2-quick-card:hover,
+  .subject-card:hover, .card:hover {
+    border-color: rgba(255,255,255,.88) !important;
+    box-shadow: 0 25px 58px rgba(56,51,43,.15), 0 4px 12px rgba(56,51,43,.06),
+      inset 0 1px 0 rgba(255,255,255,.98) !important;
+  }
+  [data-theme="dark"] .v2-subject:hover, [data-theme="dark"] .v2-quick-card:hover,
+  [data-theme="dark"] .subject-card:hover, [data-theme="dark"] .card:hover {
+    border-color: rgba(200,206,240,.34) !important;
+    box-shadow: 0 25px 58px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.2),
+      inset 0 1px 0 rgba(255,255,255,.2) !important;
+  }
+  .v2-subject:focus-visible, .v2-quick-card:focus-visible,
+  .subject-card:focus-visible, .v2-chip:focus-visible {
+    outline: 3px solid var(--ios-blue) !important;
+    outline-offset: 2px !important;
+  }
+  .v2-subject:disabled, .v2-quick-card:disabled,
+  .subject-card:disabled, .v2-chip:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    box-shadow: none !important;
   }
 
   /* Inputs in the timer's custom number steppers previously retained hard white borders. */
@@ -308,16 +377,17 @@
   }
 }
 
-/* The dock wraps to two rows at 701–1180px (brand+settings above the nav
-   row). Its fixed 82px height would clip that wrap and spill content outside
+/* The dock wraps to two rows at 701–1024px (brand+settings above the nav
+   row). Breakpoint is 1024 rather than 1180 so browser zoom on a typical
+   laptop (120% ≈ 1138 CSS px on a 1366 window) stays in the single-row
+   dock — the old 1180 cut-over made the glass pill change shape mid-zoom.
+   Its fixed 82px height would clip that wrap and spill content outside
    the pill — let it grow, and give content matching clearance so the last
    card isn't hidden behind the taller dock. Scoped to 701px+ so it never
    touches the phone header (<=700px keeps ios.css's 58px sticky bar). */
-@media (min-width: 701px) and (max-width: 1180px) {
+@media (min-width: 701px) and (max-width: 1024px) {
   #sidebar { height: auto !important; min-height: 82px; }
-}
-@media (min-width: 701px) and (max-width: 1180px) {
-  .content-area { padding-bottom: 176px !important; }
+  .content-area { padding-bottom: 200px !important; }
 }
 
 /* Reduced motion: this file's !important transition outranks the global

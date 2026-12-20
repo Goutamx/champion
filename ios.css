@@ -3,12 +3,12 @@
   /* #2563EB (the app's own "Blue" accent) instead of #3478f6: white-on-blue
      button text and blue-on-light text both clear WCAG AA at this shade. */
   --ios-blue: #2563EB;
-  --ios-bg: #f3f0e9;
-  --ios-card: #faf8f3;
+  --ios-bg: #f1eee7;
+  --ios-card: #f8f6f0;
   --ios-ink: #20212a;
   /* #66646D clears 4.5:1 on --ios-bg/cards; #85838b was ~3.3:1. */
   --ios-muted: #66646D;
-  --ios-line: rgba(69,64,55,.12);
+  --ios-line: rgba(69,64,55,.14);
   --ios-radius: 22px;
   --ios-shadow: 0 10px 30px rgba(67,57,41,.075), 0 2px 5px rgba(67,57,41,.035);
   --v2-page: var(--ios-bg);
@@ -36,23 +36,23 @@
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --ios-bg: #101115;
-  --ios-card: #1c1c21;
+  --ios-bg: #0e0f16;
+  --ios-card: #1a1c26;
   --ios-ink: #f5f5f7;
-  --ios-muted: #a1a1aa;
-  --ios-line: rgba(150,148,160,.2);
-  --v2-page: #101115;
-  --v2-card: #1c1c21;
+  --ios-muted: #a8a9b8;
+  --ios-line: rgba(160,162,180,.22);
+  --v2-page: #0e0f16;
+  --v2-card: #1a1c26;
   --v2-ink: #f5f5f7;
-  --v2-muted: #a1a1aa;
-  --v2-line: rgba(150,148,160,.2);
-  --bg-main: #101115;
-  --bg-card: #1c1c21;
+  --v2-muted: #a8a9b8;
+  --v2-line: rgba(160,162,180,.22);
+  --bg-main: #0e0f16;
+  --bg-card: #1a1c26;
   --text-main: #f5f5f7;
-  --text-muted: #a1a1aa;
-  --bg-input: #29292f;
-  --bg-input-focus: #33333a;
-  --c-ink-3: #a1a1aa;
+  --text-muted: #a8a9b8;
+  --bg-input: #1c1e2b;
+  --bg-input-focus: #242636;
+  --c-ink-3: #a8a9b8;
   color-scheme: dark;
 }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
