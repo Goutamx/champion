@@ -6,6 +6,8 @@ browser's local storage.
 
 ## What's in it
 
+The interface uses an iOS-inspired visual layer with adaptive safe-area spacing and a compact, floating bottom navigation bar on phone-sized screens. The redesign is presentation-only: the existing app screens, controls, data model, and event handlers remain in place.
+
 - **Home** — overall progress, streak, chapters left, quick stats.
 - **Subjects** — the full Class 12 syllabus tree; tick chapters done by study method.
 - **Focus & Time** — Pomodoro timer, breaks, daily goal, focus history.
