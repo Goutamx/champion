@@ -2,18 +2,43 @@
    Presentation-only: all navigation items remain the existing interactive nodes. */
 
 /* Shared glass tokens — one place to tune fill, blur, saturation, edge, shadow
-   so every panel reads as the same material. Used by the rules below. */
+   so every panel reads as the same material. Used by the rules below.
+   Liquid-glass approximation (not just frosted blur):
+   - multi-stop translucent fills with a soft specular wash (dimensional)
+   - curved edge lighting: bright top rail, bounce bottom, faint side polish
+   - dual-layer ambient shadow (wide + contact) for realistic depth
+   - slightly clearer backdrop than an opaque card */
 :root {
   --glass-blur: 36px;
-  --glass-sat: 195%;
-  --glass-edge: inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(255,255,255,.22);
-  --glass-edge-dark: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.05);
-  --glass-shadow: 0 20px 48px rgba(56,51,43,.11), 0 3px 9px rgba(56,51,43,.045);
-  --glass-shadow-dark: 0 20px 50px rgba(0,0,0,.32), 0 4px 12px rgba(0,0,0,.18);
-  --glass-fill: linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,252,246,.22));
-  --glass-fill-dark: linear-gradient(135deg, rgba(58,62,84,.52), rgba(24,26,38,.4));
+  --glass-sat: 200%;
+  --glass-edge:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(255,255,255,.3),
+    inset 1px 0 0 rgba(255,255,255,.14),
+    inset -1px 0 0 rgba(255,255,255,.1);
+  --glass-edge-dark:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(255,255,255,.07),
+    inset 1px 0 0 rgba(255,255,255,.07),
+    inset -1px 0 0 rgba(255,255,255,.05);
+  --glass-shadow: 0 24px 56px rgba(56,51,43,.1), 0 4px 14px rgba(56,51,43,.05);
+  --glass-shadow-dark: 0 24px 56px rgba(0,0,0,.28), 0 6px 18px rgba(0,0,0,.14);
+  /* Specular wash on top of a clear translucent body — gentle lens sheen. */
+  --glass-fill:
+    radial-gradient(ellipse 130% 90% at 16% -10%, rgba(255,255,255,.42), transparent 55%),
+    linear-gradient(145deg, rgba(255,255,255,.46) 0%, rgba(255,252,246,.18) 52%, rgba(255,255,255,.3) 100%);
+  --glass-fill-dark:
+    radial-gradient(ellipse 130% 90% at 16% -10%, rgba(255,255,255,.1), transparent 55%),
+    linear-gradient(145deg, rgba(74,80,108,.46) 0%, rgba(22,24,36,.34) 52%, rgba(52,58,84,.4) 100%);
   --glass-border: rgba(255,255,255,.72);
-  --glass-border-dark: rgba(180,186,220,.22);
+  --glass-border-dark: rgba(185,192,225,.24);
+  /* Quieter glass for dock items — same family as the selection pill. */
+  --glass-item-dark:
+    radial-gradient(ellipse 140% 100% at 20% 0%, rgba(255,255,255,.1), transparent 60%),
+    linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.045));
+  --glass-item:
+    radial-gradient(ellipse 140% 100% at 20% 0%, rgba(255,255,255,.36), transparent 60%),
+    linear-gradient(145deg, rgba(255,255,255,.34), rgba(255,252,246,.12));
 }
 
 @media (min-width: 701px) {
@@ -66,17 +91,8 @@
     padding: 0 15px !important;
     border-radius: 16px !important;
     font-size: .88rem !important;
-    transition: transform .2s ease, background .2s ease, box-shadow .2s ease !important;
-  }
-  .v2-nav-item:hover { transform: translateY(-1px); background: rgba(255,255,255,.46) !important; }
-  .v2-nav-item.is-active {
-    background: linear-gradient(145deg, rgba(255,255,255,.8), rgba(255,255,255,.34)) !important;
-    border: 1px solid rgba(255,255,255,.84) !important;
-    box-shadow: 0 5px 14px rgba(57,70,103,.12), inset 0 1px 0 rgba(255,255,255,.95) !important;
-  }
-  [data-theme="dark"] .v2-nav-item.is-active {
-    background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.07)) !important;
-    border-color: rgba(255,255,255,.2) !important;
+    /* Flat milky hover removed — dock block below owns unified glass states. */
+    transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
   }
   .v2-top-right { gap: 9px; }
   .v2-brand-actions #themeToggle, .v2-brand-actions #inboxBtn, .v2-brand-actions .inbox-btn,
@@ -139,14 +155,14 @@
     border-color: rgba(210,216,245,.32) !important;
   }
   .l5c-hero {
-    background: linear-gradient(120deg, rgba(255,255,255,.6), rgba(255,252,246,.3)) !important;
-    border: 1px solid rgba(255,255,255,.8) !important;
-    box-shadow: 0 24px 60px rgba(67,74,107,.14), inset 0 1px 0 rgba(255,255,255,.95) !important;
+    background: var(--glass-fill) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-edge) !important;
     backdrop-filter: saturate(var(--glass-sat)) blur(var(--glass-blur));
     -webkit-backdrop-filter: saturate(var(--glass-sat)) blur(var(--glass-blur));
   }
   [data-theme="dark"] .l5c-hero {
-    background: linear-gradient(120deg, rgba(54,58,82,.62), rgba(24,26,38,.48)) !important;
+    background: var(--glass-fill-dark) !important;
     border-color: var(--glass-border-dark) !important;
     box-shadow: var(--glass-shadow-dark), var(--glass-edge-dark) !important;
   }
@@ -176,25 +192,92 @@
     margin: 0 !important;
     padding: 0 24px !important;
     border-radius: 30px !important;
-    /* Slightly less pure-white fill + stronger multi-edge so the dock reads
-       as glass at any zoom (physical blur scales; edges must not vanish). */
-    background: linear-gradient(125deg, rgba(255,255,255,.56), rgba(248,246,240,.3) 55%, rgba(255,253,248,.46)) !important;
-    border: 1px solid rgba(255,255,255,.9) !important;
-    box-shadow: 0 24px 70px rgba(29,31,43,.28), 0 5px 16px rgba(29,31,43,.12),
-      inset 0 1px 0 rgba(255,255,255,1), inset 0 -1px 0 rgba(255,255,255,.35) !important;
+    /* Liquid dock body: clear translucent fill + curved edge light + dual shadow. */
+    background:
+      radial-gradient(ellipse 120% 100% at 14% 0%, rgba(255,255,255,.48), transparent 55%),
+      linear-gradient(145deg, rgba(255,255,255,.44) 0%, rgba(248,246,240,.24) 55%, rgba(255,253,248,.36) 100%) !important;
+    border: 1px solid rgba(255,255,255,.88) !important;
+    box-shadow:
+      0 28px 64px rgba(29,31,43,.26),
+      0 6px 18px rgba(29,31,43,.1),
+      inset 0 1px 0 rgba(255,255,255,1),
+      inset 0 -1px 0 rgba(255,255,255,.36),
+      inset 1px 0 0 rgba(255,255,255,.2),
+      inset -1px 0 0 rgba(255,255,255,.14) !important;
     backdrop-filter: saturate(200%) blur(38px); -webkit-backdrop-filter: saturate(200%) blur(38px);
   }
   [data-theme="dark"] #sidebar {
-    background: linear-gradient(125deg, rgba(58,60,74,.78), rgba(35,36,47,.64) 55%, rgba(49,48,61,.72)) !important;
-    border-color: rgba(255,255,255,.24) !important;
-    box-shadow: 0 24px 70px rgba(0,0,0,.52), 0 5px 16px rgba(0,0,0,.23),
-      inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.06) !important;
+    background:
+      radial-gradient(ellipse 120% 100% at 14% 0%, rgba(255,255,255,.12), transparent 55%),
+      linear-gradient(145deg, rgba(72,76,98,.72) 0%, rgba(32,34,48,.6) 55%, rgba(54,56,76,.66) 100%) !important;
+    border-color: rgba(255,255,255,.26) !important;
+    box-shadow:
+      0 28px 64px rgba(0,0,0,.5),
+      0 6px 18px rgba(0,0,0,.22),
+      inset 0 1px 0 rgba(255,255,255,.26),
+      inset 0 -1px 0 rgba(255,255,255,.08),
+      inset 1px 0 0 rgba(255,255,255,.1),
+      inset -1px 0 0 rgba(255,255,255,.07) !important;
   }
   .v2-brand { border-right-color: rgba(255,255,255,.34) !important; }
   [data-theme="dark"] .v2-brand { border-right-color: rgba(255,255,255,.16) !important; }
   .v2-nav { justify-content: center; position: relative; }
-  .v2-nav-item { height: 56px !important; min-width: 94px; padding: 0 18px !important; border-radius: 19px !important; position: relative; z-index: 1; }
-  /* Selection pill drifts between tabs (JS sets --nav-ind-x / --nav-ind-w). */
+  .v2-nav-item {
+    height: 56px !important;
+    min-width: 94px;
+    padding: 0 18px !important;
+    border-radius: 19px !important;
+    position: relative;
+    z-index: 1;
+    /* Kill flat Option C / base fills — dock states share one glass family. */
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    transition:
+      background .18s ease,
+      border-color .18s ease,
+      box-shadow .18s ease,
+      transform .18s ease,
+      color .18s ease !important;
+  }
+  /* Hover: same liquid-glass family as the selection pill, quieter —
+     not a flat milky fill. Soft specular + edge rail, tiny lift. */
+  .v2-nav-item:hover:not(.is-active) {
+    /* Light dock is near-white: denser glass + soft contact shadow so hover
+       reads without leaving the material family. */
+    background:
+      radial-gradient(ellipse 140% 100% at 20% 0%, rgba(255,255,255,.72), transparent 60%),
+      linear-gradient(145deg, rgba(255,255,255,.58), rgba(246,244,238,.34)) !important;
+    border-color: rgba(255,255,255,.95) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,1),
+      inset 0 -1px 0 rgba(255,255,255,.45),
+      inset 1px 0 0 rgba(255,255,255,.35),
+      inset -1px 0 0 rgba(255,255,255,.25),
+      0 6px 16px rgba(49,47,41,.12),
+      0 1px 3px rgba(49,47,41,.08) !important;
+    transform: translateY(-1px);
+  }
+  [data-theme="dark"] .v2-nav-item:hover:not(.is-active) {
+    background: var(--glass-item-dark) !important;
+    border-color: rgba(255,255,255,.16) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.2),
+      inset 0 -1px 0 rgba(255,255,255,.06),
+      0 4px 12px rgba(0,0,0,.16) !important;
+  }
+  /* Pressed: settle into the surface — slightly deeper, no bounce. */
+  .v2-nav-item:active:not(.is-active) {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  }
+  [data-theme="dark"] .v2-nav-item:active:not(.is-active) {
+    background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) !important;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.35) !important;
+  }
+  /* Selection pill drifts between tabs (JS sets --nav-ind-x / --nav-ind-w).
+     Material matches --glass-item family but brighter/more defined so the
+     selected state is unmistakable without becoming a different substance. */
   .v2-nav-indicator {
     position: absolute;
     left: 0; top: 50%;
@@ -204,11 +287,18 @@
     pointer-events: none;
     z-index: 0;
     opacity: 0;
-    background: linear-gradient(145deg, rgba(255,255,255,.76), rgba(255,255,255,.27));
-    border: 1px solid rgba(255,255,255,.88);
-    box-shadow: 0 7px 20px rgba(34,50,84,.16), inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.28);
-    backdrop-filter: saturate(180%) blur(14px);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    background:
+      radial-gradient(ellipse 140% 100% at 18% 0%, rgba(255,255,255,.5), transparent 58%),
+      linear-gradient(145deg, rgba(255,255,255,.52), rgba(255,252,246,.22));
+    border: 1px solid rgba(255,255,255,.78);
+    box-shadow:
+      0 6px 18px rgba(34,50,84,.14),
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 -1px 0 rgba(255,255,255,.28),
+      inset 1px 0 0 rgba(255,255,255,.16),
+      inset -1px 0 0 rgba(255,255,255,.12);
+    backdrop-filter: saturate(190%) blur(16px);
+    -webkit-backdrop-filter: saturate(190%) blur(16px);
     transition:
       transform .28s cubic-bezier(.22,.61,.36,1),
       width .28s cubic-bezier(.22,.61,.36,1),
@@ -216,15 +306,26 @@
   }
   .v2-nav-indicator.is-on { opacity: 1; width: var(--nav-ind-w, 0px); }
   [data-theme="dark"] .v2-nav-indicator {
-    background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
-    border-color: rgba(255,255,255,.25);
-    box-shadow: 0 7px 20px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.22);
+    background:
+      radial-gradient(ellipse 140% 100% at 18% 0%, rgba(255,255,255,.16), transparent 58%),
+      linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.06));
+    border-color: rgba(255,255,255,.28);
+    box-shadow:
+      0 6px 18px rgba(0,0,0,.2),
+      inset 0 1px 0 rgba(255,255,255,.28),
+      inset 0 -1px 0 rgba(255,255,255,.08),
+      inset 1px 0 0 rgba(255,255,255,.1),
+      inset -1px 0 0 rgba(255,255,255,.07);
   }
-  /* Active item is the label only — the drifting pill supplies the material. */
-  .v2-nav-item.is-active {
+  /* Active item is the label only — the drifting pill supplies the material.
+     Hover/press must not stack a second fill on top of the pill. */
+  .v2-nav-item.is-active,
+  .v2-nav-item.is-active:hover,
+  .v2-nav-item.is-active:active {
     background: transparent !important;
     border-color: transparent !important;
     box-shadow: none !important;
+    transform: none !important;
   }
   .v2-top-right { margin-left: 0; }
   /* Clear the floating dock (82px + 24px inset + breathing room) so content
