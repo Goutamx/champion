@@ -222,4 +222,86 @@
     border-color: rgba(255,255,255,.2) !important;
     box-shadow: 0 24px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.12) !important;
   }
+
+  /* Contrast fixes from desktop review: active labels remain legible over glass. */
+  .v2-nav-item.is-active, .v2-nav-item.is-active .v2-i {
+    color: #2459c4 !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,.5);
+  }
+  [data-theme="dark"] .v2-nav-item.is-active,
+  [data-theme="dark"] .v2-nav-item.is-active .v2-i {
+    color: #dce7ff !important;
+    text-shadow: 0 1px 5px rgba(0,0,0,.4);
+  }
+
+  /* Give content panels a distinct translucent edge instead of reading as opaque slabs. */
+  .card, .subject-card, .todo-column, .chapter-row, .welcome-message,
+  .reg-subjects, .v2-stat, .overview-card, .focus-card, .exam-card,
+  .insights-card, .timer-card, .settings-card {
+    background: linear-gradient(135deg, rgba(255,255,255,.54), rgba(255,255,255,.2)) !important;
+    backdrop-filter: saturate(205%) blur(34px); -webkit-backdrop-filter: saturate(205%) blur(34px);
+    border-color: rgba(255,255,255,.76) !important;
+  }
+  [data-theme="dark"] .card, [data-theme="dark"] .subject-card,
+  [data-theme="dark"] .todo-column, [data-theme="dark"] .chapter-row,
+  [data-theme="dark"] .welcome-message, [data-theme="dark"] .reg-subjects,
+  [data-theme="dark"] .v2-stat, [data-theme="dark"] .overview-card,
+  [data-theme="dark"] .focus-card, [data-theme="dark"] .exam-card,
+  [data-theme="dark"] .insights-card, [data-theme="dark"] .timer-card,
+  [data-theme="dark"] .settings-card {
+    background: linear-gradient(135deg, rgba(63,66,82,.62), rgba(29,31,42,.48)) !important;
+    border-color: rgba(255,255,255,.2) !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.15) !important;
+  }
+
+  /* Inputs in the timer's custom number steppers previously retained hard white borders. */
+  .cnum .input, .cnum input, .focus-target-input {
+    background: linear-gradient(145deg, rgba(255,255,255,.56), rgba(255,255,255,.26)) !important;
+    color: var(--v2-ink) !important;
+    border: 1px solid rgba(255,255,255,.64) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.76) !important;
+  }
+  [data-theme="dark"] .cnum .input, [data-theme="dark"] .cnum input,
+  [data-theme="dark"] .focus-target-input {
+    background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045)) !important;
+    color: #f5f6fb !important;
+    border-color: rgba(255,255,255,.2) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.11) !important;
+  }
+  .cnum-btn {
+    background: rgba(255,255,255,.28) !important;
+    color: var(--v2-ink) !important;
+    border-color: rgba(255,255,255,.3) !important;
+  }
+  [data-theme="dark"] .cnum-btn {
+    background: rgba(255,255,255,.07) !important;
+    color: #e8eaf0 !important;
+    border-color: rgba(255,255,255,.13) !important;
+  }
+
+  /* Reserve the blue glow for real primary actions; presets stay quiet glass. */
+  .btn:not(.secondary):not(.preset):not(.danger), .todo-add-btn, .todo-input-row button {
+    background: linear-gradient(145deg, #548cff, #3471e8) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,.38) !important;
+    box-shadow: 0 7px 20px rgba(52,113,232,.24), inset 0 1px 0 rgba(255,255,255,.4) !important;
+  }
+  [data-theme="dark"] .btn:not(.secondary):not(.preset):not(.danger),
+  [data-theme="dark"] .todo-add-btn, [data-theme="dark"] .todo-input-row button {
+    background: linear-gradient(145deg, #5d91ff, #3975ed) !important;
+    color: #fff !important;
+    box-shadow: 0 7px 22px rgba(37,95,223,.35), inset 0 1px 0 rgba(255,255,255,.32) !important;
+  }
+  .btn.preset {
+    background: linear-gradient(145deg, rgba(255,255,255,.46), rgba(255,255,255,.18)) !important;
+    color: var(--v2-ink) !important;
+    border: 1px solid rgba(255,255,255,.62) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.72) !important;
+  }
+  [data-theme="dark"] .btn.preset {
+    background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.035)) !important;
+    color: #e9ebf2 !important;
+    border-color: rgba(255,255,255,.16) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1) !important;
+  }
 }
